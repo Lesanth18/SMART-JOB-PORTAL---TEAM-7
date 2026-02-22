@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Smart Job Portal</title>
+  <link rel="stylesheet" href="styles.css">
+
+  </head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>SMART JOB PORTAL</h1>
+        <div class="stats" style="margin-top:8px">
+          <div class="stat">Total Jobs: <b id="totalJobs">10</b></div>
+          <div class="stat">Applied Jobs: <b id="appliedJobs">0</b></div>
+          <div class="stat">Remaining Jobs: <b id="remainingJobs">0</b></div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <input id="search" class="search" placeholder="Search by company name...">
+        <select id="locationFilter" class="filter">
+          <option value="">All Locations</option>
+            <option value="Namakkal">Namakkal</option>
+            <option value="Coimbatore">Coimbatore</option>
+            <option value="Salem">Salem</option>
+            <option value="Chennai">Chennai</option>
+            <option value="Bangaluru">Bangaluru</option>
+            <option value="Mumbai">Mumbai</option>
+        </select>
+        <div class="mode-buttons" aria-label="Work mode">
+          <button class="mode-button" data-mode="all">All</button>
+          <button class="mode-button" data-mode="remote">Remote</button>
+          <button class="mode-button" data-mode="hybrid">Hybrid</button>
+          <button class="mode-button" data-mode="online">Online</button>
+          <button class="mode-button" data-mode="offline">Offline</button>
+        </div>
+
+        <button id="loginBtn" class="login-btn">Login</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="grid" id="jobsGrid">
+        <article class="job-card" data-id="1" data-company="InnovaTech" data-location="Namakkal"
+         data-role="Frontend Developer" data-salary="$85k - $110k">
+          <div class="job-top">
+            <div>
+              <div class="company">InnovaTech</div>
+              <div class="role">Frontend Developer</div>
+            </div>
+            <div class="meta"><span>Namakkal</span> <span>•</span> <span>25K</span></div>
+          </div>
+          <div style="margin-top:auto"><button class="apply" data-jobid="1">Apply</button></div>
+        </article>
+
+        <article class="job-card" data-id="2" data-company="CertiniAI" data-location="Coimbatore" 
+        data-role="Backend Developer" data-salary="$120k - $150k">
+          <div class="job-top">
+            <div>
+              <div class="company">CertiniAI</div>
+              <div class="role">Backend Engineer</div>
+            </div>
+            <div class="meta"><span>Coimbatore</span> <span>•</span> <span>10k</span></div>
+          </div>
+          <div style="margin-top:auto"><button class="apply" data-jobid="2">Apply</button></div>
+        </article>
+
+        <article class="job-card" data-id="3" data-company="TCS" data-location="Remote"
+         data-role="Data Analyst" data-salary="$70k - $95k">
+          <div class="job-top">
+            <div>
+              <div class="company">TCS</div>
+              <div class="role">Data Analyst</div>
+            </div>
+            <div class="meta"><span>Remote</span> <span>•</span> <span>80k</span></div>
+          </div>
+          <div style="margin-top:auto"><button class="apply" data-jobid="3">Apply</button></div>
+        </article>
+
+        <article class="job-card" data-id="4" data-company="Optimus" data-location="Austin" 
+        data-role="Product Manager" data-salary="20k">
+          <div class="job-top">
+            <div>
+              <div class="company">Optimus</div>
+              <div class="role">Product Manager</div>
+            </div>
+            <div class="meta"><span>Salem</span> <span>•</span> <span>20k</span></div>
+          </div>
+          <div style="margin-top:auto"><button class="apply" data-jobid="4">Apply</button></div>
+        </article>
+
+        <article class="job-card" data-id="5" data-company="Zoho" data-location="Chennai" 
+        data-role="Software Engineer" data-salary="$105k - $135k">
+          <div class="job-top">
+            <div>
+              <div class="company">Zoho</div>
+              <div class="role">Software Engineer</div>
+            </div>
+            <div class="meta"><span>Salem</span> <span>•</span> <span>15k</span></div>
+          </div>
+          <div style="margin-top:auto"><button class="apply" data-jobid="5">Apply</button></div>
+        </article>
+
+        <article class="job-card" data-id="6" data-company="CART Technologies" data-location="Bangaluru" 
+        data-role="UX Designer" data-salary="80k - 100k">
+          <div class="job-top">
+            <div>
+              <div class="company">Nexyuga Innovations</div>
+              <div class="role">Java Web Developer</div>
+            </div>
+            <div class="meta"><span>Coimbatore</span> <span>•</span> <span>95k</span></div>
+          </div>
+          <div style="margin-top:auto"><button class="apply" data-jobid="6">Apply</button></div>
+        </article>
+
+         <article class="job-card" data-id="5" data-company="Zoho" data-location="Chennai" 
+        data-role="Software Engineer" data-salary="$105k - $135k">
+          <div class="job-top">
+            <div>
+              <div class="company">Google</div>
+              <div class="role">Software Engineer</div>
+            </div>
+            <div class="meta"><span>Mumbai</span> <span>•</span> <span>50k</span></div>
+          </div>
+          <div style="margin-top:auto"><button class="apply" data-jobid="5">Apply</button></div>
+        </article>
+
+         <article class="job-card" data-id="5" data-company="Google" data-location="Mumbai" 
+        data-role="Software Engineer" data-salary="50k">
+          <div class="job-top">
+            <div>
+              <div class="company">Microsoft</div>
+              <div class="role">UX Designer</div>
+            </div>
+            <div class="meta"><span>Chennai</span> <span>•</span> <span>60k</span></div>
+          </div>
+          <div style="margin-top:auto"><button class="apply" data-jobid="5">Apply</button></div>
+        </article>
+
+         <article class="job-card" data-id="5" data-company="Meta" data-location="Hybrid" 
+        data-role="Software Engineer" data-salary="60k">
+          <div class="job-top">
+            <div>
+              <div class="company">Meta</div>
+              <div class="role">Software Engineer</div>
+            </div>
+            <div class="meta"><span>Hybrid</span> <span>•</span> <span>70k - 80k</span></div>
+          </div>
+          <div style="margin-top:auto"><button class="apply" data-jobid="70k - 80k">Apply</button></div>
+        </article>
+        
+         <article class="job-card" data-id="5" data-company="HCL" data-location="Hydrabad" 
+        data-role="Software Engineer" data-salary="80k">
+          <div class="job-top">
+            <div>
+              <div class="company">HCL</div>
+              <div class="role">Data Analyst</div>
+            </div>
+            <div class="meta"><span>Hydrabad</span> <span>•</span> <span>80k</span></div>
+          </div>
+          <div style="margin-top:auto"><button class="apply" data-jobid="80k">Apply</button></div>
+        </article>
+        
+
+
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <div id="loginModal" class="modal" aria-hidden="true">
+    <div class="modal-content" role="dialog" aria-labelledby="loginTitle">
+      <h2 id="loginTitle">Sign in</h2>
+      <form id="loginForm">
+        <label for="username">Username</label>
+        <input id="username" name="username" required autocomplete="username">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" required autocomplete="current-password">
+        <div class="modal-actions">
+          <button type="submit" class="apply">Sign in</button>
+          <button type="button" id="cancelLogin" class="apply" style="background:#6b7280">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
